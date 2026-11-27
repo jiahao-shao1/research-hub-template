@@ -1,0 +1,25 @@
+name: sanitize
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load private denylist from repository secret (optional)
+        env:
+          SANITIZE_DENYLIST: ${{ secrets.SANITIZE_DENYLIST }}
+        run: |
+          if [ -n "$SANITIZE_DENYLIST" ]; then
+            printf '%s\n' "$SANITIZE_DENYLIST" > .sanitize-denylist.local.txt
+          fi
+      - name: Audit tracked files and commit metadata
+        run: python3 scripts/audit_sanitization.py

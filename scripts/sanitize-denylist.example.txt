@@ -1,0 +1,10 @@
+# Private denylist for scripts/audit_sanitization.py.
+# Copy to .sanitize-denylist.local.txt at the hub root (gitignored) and replace the examples.
+# One term per line. Matching is a case-insensitive substring search over file contents,
+# file paths, and commit metadata. Lines starting with # are comments.
+#
+# Keep the real list out of Git: a public list of forbidden names leaks those names.
+example-company
+example-username
+internal-project-codename
+internal-cluster-name

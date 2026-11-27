@@ -1,0 +1,11 @@
+# Infra Lead Status Card
+- **Updated**: 2026-01-15 13:55 UTC
+- **Owns**: images, eval pools, storage, environment verification
+- **Now**: new eval pool `<pool-name>` submitted (16/16 queued); old pool stays up until the new one is healthy
+- **Hard numbers** (level, evidence):
+  - Image `<image-tag>`: 5/5 benchmark smoke tests pass on one GPU (small-scale, validator log `<log path>`)
+  - Benchmark assets on `<shared-storage>`: file count and size match the manifest (fully verified, `<manifest path>`)
+  - Pull request `<repo>#<n>` open: tests pass, lint clean (small-scale, CI run `<run-id>`)
+- **Resources held**: 0 GPUs running; 16 queued on `<gpu-pool>`; 1 interactive node stopped
+- **Decisions needed** (default HOLD): merge `<repo>#<n>`
+- **Next**: check queue and heartbeats every 20 minutes; hand the new pool to ops once all workers report healthy

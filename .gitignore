@@ -1,0 +1,62 @@
+.DS_Store
+
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node / frontend caches
+node_modules/
+dist/
+build/
+
+# Local env and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Machine-local and personal notes, and the private sanitization denylist
+*.local.md
+*.private.md
+*.local.txt
+.sanitize-denylist*
+
+# OS / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Agent runtime artifacts (session-local, not project state)
+.claude/settings.local.json
+.claude/worktrees/
+.worktrees/
+
+# Mounted repositories: each pushes to its own remote under its own remote_class.
+# Only the maintenance rules and the example registry are hub content.
+# If your hub is private and you want the real registry versioned, add: !lib/repos.yaml
+lib/*
+!lib/AGENTS.md
+!lib/repos.yaml.example
+
+# Experiment outputs, checkpoints, and data stay on storage, not in Git
+outputs/
+checkpoints/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.bin
+data/
+datasets/
+wandb/
+runs/
+tmp/
+.tmp/

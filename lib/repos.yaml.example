@@ -1,0 +1,58 @@
+# Repositories mounted into the hub.
+#
+# Copy to lib/repos.yaml and edit. Paths are relative to the hub root. Every entry is an
+# independent checkout reached through lib/; mount points are gitignored, so the hub
+# never commits another repository's files.
+#
+#   remote_class     WHERE the repository may be pushed. A safety field, not documentation.
+#                    public   - any remote, including public hosting
+#                    private  - private remotes you control only
+#                    internal - the organization's internal git host only
+#   contribution     HOW to contribute: direct-push-main | independent-repository-pr |
+#                    independent-repository | fork-pr-upstream | read-only
+#   mode             external_checkout (the hub has no submodules or subtrees)
+#   loaded_as        agent tools only: global-skill-symlink | claude-plugin | mcp-server | cli
+#   service_runtime  automation services only, for example systemd-user or launchd
+#   projects         code repositories only: which projects under projects/ use it
+#
+# checkout_commit_at_mount is provenance, not a pin.
+schema_version: 1
+verified_at: 'YYYY-MM-DD'
+repositories:
+- id: model-code
+  name: Model training framework
+  path: lib/model-code
+  mode: external_checkout
+  status: mounted
+  remote_class: internal
+  upstream: git@git.example.com:team/model-code.git
+  branch: main
+  contribution: independent-repository-pr
+  role: training-codebase
+  projects:
+  - alpha
+  layout: bare-plus-worktrees
+  checkout_commit_at_mount: 0000000000000000000000000000000000000000
+- id: paper-site
+  name: Project website
+  path: lib/paper-site
+  mode: external_checkout
+  status: mounted
+  remote_class: public
+  upstream: git@github.com:example-org/paper-site.git
+  branch: main
+  contribution: direct-push-main
+  role: project-site
+  projects:
+  - alpha
+- id: agent-tools
+  name: Personal agent skills
+  path: lib/agent-tools
+  mode: external_checkout
+  status: mounted
+  remote_class: private
+  upstream: git@github.com:example-user/agent-tools.git
+  branch: main
+  contribution: direct-push-main
+  role: agent-tooling
+  loaded_as: claude-plugin

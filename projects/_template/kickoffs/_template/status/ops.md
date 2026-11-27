@@ -1,0 +1,11 @@
+# Ops Leader Status Card
+- **Updated**: 2026-01-15 14:20 UTC
+- **Owns**: shared compute on `<cluster-a>` / `<gpu-pool>`, long runs, cost stop-loss timers
+- **Now**: ablation training for both arms; control finished, treatment finishing its last epoch
+- **Hard numbers** (level, evidence):
+  - Control arm: training complete, final loss `<value>` (fully verified, job `<job-id-1>`, commit `<sha>`)
+  - Treatment arm: `<step>/<total>` steps (unverified, job `<job-id-2>` still running)
+  - Pilot eval: arm A `<k>/<n>` vs arm B `<k>/<n>` (small-scale, record `notes/YYYY-MM-DD-pilot.md`)
+- **Resources held**: `<cluster-a>` 8 GPUs running, 0 queued; `<gpu-pool>` 16 idle slots
+- **Decisions needed** (default HOLD): none
+- **Next**: when the treatment job exits, verify its checkpoint, export both arms, release GPUs, then dispatch the paired eval
